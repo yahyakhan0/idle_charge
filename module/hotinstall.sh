@@ -30,8 +30,8 @@ for f in "$QG/force_usb_suspend" "$QB/factory_image_mode"; do
   rd "$f"; [ "$v" = 1 ] && wr_node "$f" 0 "$f (legacy cleanup)"
 done
 
-# Charger limit controls were removed in v1.6.0. Release anything an older version
-# left active, since nothing can clear it from the UI now (a reboot would too).
+# Release any charger limits left active by older builds, since nothing can clear
+# them from the UI now (a reboot would too).
 OLD_WANT=/dev/.idle_charge_want
 for k in $CAPS; do
   capinfo "$k"; rd "$p"

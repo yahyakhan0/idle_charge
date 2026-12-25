@@ -101,7 +101,7 @@
    - While actively charging, step `/sys/class/power_supply/battery/charge_control_limit` from `0` to `5` to `10` and measure whether `battery/current_now` drops to match the Device Tree table.
 3. **Demo Mode Behavior (Audited via `mmi_charger.c`, NOT true bypass):**
    - `force_demo_mode` takes a target SOC in `35–80` (writing `0` or `1` clamps to `35` and enables demo mode irreversibly until reboot).
-   - Because it votes `CSUS` (`demo_chrg_suspend`) rather than `CDIS`, it discharges the battery while plugged in and is **not** suitable for idle/bypass charging; removed from WebUI in v1.5.0.
+   - Because it votes `CSUS` (`demo_chrg_suspend`) rather than `CDIS`, it discharges the battery while plugged in and is **not** suitable for idle/bypass charging; not used by `idle_charge` (the module writes only `force_charging_disable`).
 
 ---
 

@@ -25,10 +25,10 @@
   const MOD_VER = (() => {
     try {
       if (typeof ksu !== 'undefined' && typeof ksu.moduleInfo === 'function') {
-        return JSON.parse(ksu.moduleInfo()).version || 'v1.6.0';
+        return JSON.parse(ksu.moduleInfo()).version || 'v1.0.0';
       }
     } catch (e) {}
-    return 'v1.6.0';
+    return 'v1.0.0';
   })();
 
   let S = {}, P = window.__initPrefs || TE.loadPrefs();

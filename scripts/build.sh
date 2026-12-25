@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MOD="$ROOT/module"
 DIST="$ROOT/dist"
 
-# Extract version from module.prop (e.g. v1.5.0)
+# Extract version from module.prop (e.g. v1.0.0)
 VERSION="$(sed -n 's/^version=//p' "$MOD/module.prop" | tr -d '\r')"
 if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   echo "ERROR: module.prop version must follow SemVer vX.Y.Z (got: '$VERSION')" >&2
