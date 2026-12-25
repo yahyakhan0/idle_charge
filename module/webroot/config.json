@@ -1,0 +1,9 @@
+{
+  "title": "Idle Charge",
+  "permissions": [
+    "kernelsu.permission.SHELL",
+    "kernelsu.permission.PM",
+    "kernelsu.permission.PACKAGES",
+    "kernelsu.permission.MODINFO"
+  ]
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Idle Charge</title>
+<link rel="stylesheet" href="miuix.css" />
+<script src="theme.js"></script>
+<script>
+(function initBootstrap() {
+  try {
+    if (typeof ksu !== 'undefined') {
+      ksu.enableInsets && ksu.enableInsets(true);
+      ksu.enableEdgeToEdge && ksu.enableEdgeToEdge(true);
+    }
+  } catch (e) {}
+  window.__initPrefs = window.ThemeEngine.loadPrefs();
+  window.ThemeEngine.applyTheme(window.__initPrefs);
+})();
+</script>
+</head>
+<body>
+
+  <!-- Miuix GlassTopAppBar -->
+  <header id="topbar" class="m-topbar">
+    <div id="topbarNav" class="m-topbar-nav">
+      <button type="button" id="topbarBackBtn" class="m-icon-btn m-indication" aria-label="Back" style="display:none;"></button>
+    </div>
+    <div id="topbarTitle" class="m-topbar-title">Idle Charge</div>
+    <div id="topbarActions" class="m-topbar-actions"></div>
+  </header>
+
+  <div id="prog"><i></i></div>
+
+  <div class="m-shell">
+    <div id="pageWrap" class="m-page-wrap">
+      <main class="m-page">
+        <div class="m-large-header">
+          <div id="largeTitle" class="m-large-title">Idle Charge</div>
+        </div>
+
+        <!-- TAB 0: HOME -->
+        <div id="tab-0" class="m-tab-pane active">
+          <div id="heroCard" class="m-status-card" role="button" tabindex="0">
+            <div class="m-status-top">
+              <div class="m-status-head">
+                <div id="heroTitle" class="m-status-title">Idle Charge</div>
+                <span id="heroTag" class="m-tag ok" style="display:none;"></span>
+              </div>
+              <div id="state" class="m-status-sub">Loading…</div>
+            </div>
+            <div class="m-status-bottom">
+              <span id="pct" class="m-status-pct">–</span>
+              <span id="heroModeLabel" class="m-status-mode-tag"></span>
+            </div>
+            <div id="heroWatermarkWrap"></div>
+          </div>
+
+          <div class="m-stats">
+            <div class="m-stat-box"><b id="cur">–</b>Battery current</div>
+            <div class="m-stat-box"><b id="pow">–</b>Battery power</div>
+            <div class="m-stat-box"><b id="tmp">–</b>Temperature</div>
+          </div>
+
+          <div class="io" id="io">
+            <div>
+              <div class="m-small-title"><span id="intype">Charger input</span></div>
+              <div class="m-stats">
+                <div class="m-stat-box"><b id="icur">–</b>Input current</div>
+                <div class="m-stat-box"><b id="ivol">–</b>Input voltage</div>
+                <div class="m-stat-box"><b id="ipow">–</b>Input power</div>
+              </div>
+              <div class="m-note" id="ilim"></div>
+            </div>
+          </div>
+
+          <div class="m-small-title">
+            <span class="m-small-title-l">Charging mode <button type="button" class="q" data-help="mode" aria-label="Charging mode info">?</button></span>
+          </div>
+          <div class="m-seg">
+            <i id="thumb"></i>
+            <button type="button" data-mode="idle">Idle</button>
+            <button type="button" data-mode="cap">Cap</button>
+            <button type="button" data-mode="normal">Normal</button>
+          </div>
+          <div class="m-note" id="modesub"></div>
+
+          <section id="homeInfoCard" class="m-card m-info-card"></section>
+        </div>
+
+        <!-- TAB 1: APPS -->
+        <div id="tab-1" class="m-tab-pane">
+          <div class="m-note">
+            <span>Forces Idle while a ticked app is in front, then restores your mode.</span>
+            <button type="button" class="q" data-help="apps" aria-label="Per-app idle info">?</button>
+            <span id="appcnt"></span>
+          </div>
+          <div id="appList">
+            <section class="m-card m-card-pad"><div class="m-row-summary">Loading apps…</div></section>
+          </div>
+        </div>
+
+        <!-- TAB 2: BATTERY -->
+        <div id="tab-2" class="m-tab-pane">
+          <div id="batt"></div>
+        </div>
+
+        <!-- TAB 3: SETTINGS -->
+        <div id="tab-3" class="m-tab-pane">
+          <div id="setc"></div>
+          <div class="m-small-title"><span>Diagnostics</span></div>
+          <section class="m-card">
+            <div class="m-row tap m-indication" id="logb" role="button" tabindex="0">
+              <div class="m-row-main">
+                <div class="m-row-title">Module log</div>
+                <div class="m-row-summary">Tap to load recent debug entries</div>
+              </div>
+              <div class="m-row-end" id="logChev"></div>
+            </div>
+            <div id="logBar" class="m-log-bar">
+              <button type="button" class="m-btn sm" id="logRefresh">Refresh</button>
+              <button type="button" class="m-btn sm" id="logMore">400 lines</button>
+              <button type="button" class="m-btn sm" id="logCopy">Copy</button>
+              <button type="button" class="m-btn sm" id="logClear">Clear</button>
+            </div>
+            <pre id="log" class="m-console"></pre>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Full-screen GlassScreenSearch Overlay (Apps tab) -->
+  <div id="searchOverlay" class="m-search-overlay" aria-hidden="true">
+    <div class="m-search-bar-wrap">
+      <div class="m-search-pill">
+        <span id="searchPillIcon"></span>
+        <input id="find" type="search" placeholder="Search apps…" autocomplete="off" />
+        <button type="button" id="clearSearchBtn" class="m-search-clear" aria-label="Clear"></button>
+      </div>
+      <button type="button" id="closeSearchBtn" class="m-search-close" aria-label="Close search"></button>
+    </div>
+    <div id="searchResults" class="m-search-results"></div>
+  </div>
+
+  <!-- Pushed Sub-Screen: KernelSU ColorPaletteScreenMiuix (Settings -> Theme) -->
+  <div id="themeScrim" class="m-subpage-scrim"></div>
+  <section id="themePage" class="m-subpage" aria-hidden="true">
+    <header id="themeTopbar" class="m-topbar">
+      <div class="m-topbar-nav">
+        <button type="button" id="themeBackBtn" class="m-icon-btn m-indication" aria-label="Back"></button>
+      </div>
+      <div class="m-topbar-title">Theme</div>
+      <div class="m-topbar-actions"></div>
+    </header>
+    <main class="m-page">
+      <div class="m-large-header">
+        <div class="m-large-title">Theme</div>
+      </div>
+      <div id="themePreviews" class="m-theme-previews"></div>
+      <div id="themeContent"></div>
+    </main>
+  </section>
+
+  <!-- Bottom Navigation Dock (Default GlassNavigationBar + iOS FloatingBottomBar) -->
+  <nav class="m-nav-dock" aria-label="Primary navigation">
+    <div class="m-glass-nav">
+      <button type="button" class="m-nav-item active" data-tab="0" data-ico="HomeScreen"><span>Home</span></button>
+      <button type="button" class="m-nav-item" data-tab="1" data-ico="OuterScreenApps"><span>Apps</span></button>
+      <button type="button" class="m-nav-item" data-tab="2" data-ico="Battery"><span>Battery</span></button>
+      <button type="button" class="m-nav-item" data-tab="3" data-ico="AppSettings"><span>Settings</span></button>
+    </div>
+  </nav>
+
+  <!-- GlassTransformPopup / GlassDropdownPopup Host -->
+  <div id="ddBg" class="m-dd-bg">
+    <div id="ddMenu" class="m-dd-menu" role="menu"></div>
+  </div>
+
+  <!-- GlassDialog Host (Help & ScaleDialog) -->
+  <div id="modalBg" class="m-modal-bg">
+    <div class="m-dialog" role="dialog" aria-modal="true">
+      <div id="modalTitle" class="m-dialog-title"></div>
+      <div id="modalSummary" class="m-dialog-summary"></div>
+      <div id="modalBody" class="m-dialog-body"></div>
+      <div id="modalCustom"></div>
+      <div id="modalActions" class="m-dialog-actions"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+<script src="icons.js"></script>
+<script src="liquid.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

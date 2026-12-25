@@ -1,0 +1,6 @@
+id=idle_charge
+name=Idle Charge (genevn)
+version=v1.6.0
+versionCode=10600
+author=Yahya
+description=True bypass/idle charging for Motorola Moto G Stylus 5G 2023 (genevn). Boots into Idle; Action & WebUI cycle Idle, Cap and Normal with per-app idle. Writes only force_charging_disable.
